@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة المرتبات والتأمينات 2026 | قيد هب</title>
+<meta name="description" content="حاسبة مرتبات مصرية 2026: تأمينات اجتماعية وضريبة دخل وصافي المرتب. تعمل بدون إنترنت.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0E7A3D">
+<link rel="icon" href="icon-128.png">
+<style>
+:root{--green:#0E7A3D;--paper:#FAF7F0;--navy:#14213D;--gold:#D4A017;--red:#C0392B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Cairo","Noto Sans Arabic",sans-serif;background:var(--paper);color:var(--navy);line-height:1.7}
+header{background:var(--green);color:#fff;padding:18px 16px;text-align:center}
+header h1{font-size:1.3rem}
+header p{opacity:.9;font-size:.85rem}
+main{max-width:520px;margin:0 auto;padding:20px 16px 60px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}
+label{font-weight:700;display:block;margin-bottom:6px}
+input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:1.1rem;font-family:inherit}
+input:focus{border-color:var(--green);outline:none}
+button{width:100%;margin-top:14px;padding:14px;background:var(--green);color:#fff;border:none;border-radius:10px;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer}
+button:active{background:#0a5c2e}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e5e0d5}
+.row:last-child{border-bottom:none}
+.row b{font-variant-numeric:tabular-nums}
+.net{background:var(--green);color:#fff;border-radius:10px;padding:14px;text-align:center;font-size:1.25rem;font-weight:700;margin-top:10px}
+.note{font-size:.8rem;color:#666;margin-top:14px}
+.promo{text-align:center;font-size:.85rem}
+.promo a{color:var(--green);font-weight:700}
+h2{font-size:1rem;margin-bottom:10px;color:var(--green)}
+</style>
+</head>
+<body>
+<header>
+  <h1>قيد هب · حاسبة المرتبات والتأمينات 2026</h1>
+  <p>تأمينات اجتماعية + ضريبة دخل + صافي المرتب</p>
+</header>
+<main>
+  <div class="card">
+    <label for="gross">المرتب الشهري الإجمالي (جنيه)</label>
+    <input id="gross" type="number" inputmode="decimal" min="0" placeholder="مثال: 10000">
+    <button id="calc">احسب</button>
+  </div>
+  <div class="card" id="result" hidden>
+    <h2>التفاصيل الشهرية</h2>
+    <div class="row"><span>أجر الاشتراك التأميني (2700–16700)</span><b id="siWage"></b></div>
+    <div class="row"><span>حصتك من التأمينات (11%)</span><b id="siEmp"></b></div>
+    <div class="row"><span>حصة صاحب العمل (18.75%)</span><b id="siEmpr"></b></div>
+    <div class="row"><span>ضريبة الدخل الشهرية (بعد إعفاء 20,000 سنويًا)</span><b id="tax"></b></div>
+    <div class="net">صافي المرتب: <span id="net"></span> جنيه</div>
+    <p class="note">تقدير وفق قانون التأمينات 148/2019 وحدود يناير 2026، وقانون الدخل كما عدله قانون 7/2024. لا تشمل الاستقطاعات الصغيرة (صندوق الطوارئ وغيرها) أو خصومات منشأتك.</p>
+  </div>
+  <div class="card promo">
+    <p>من أدوات <a href="#" id="brandLink">قيد هب</a> · أدوات المحاسب المصرية</p>
+  </div>
+</main>
+<script src="calc.js"></script>
+<script>
+const fmt = n => n.toLocaleString("ar-EG",{minimumFractionDigits:2,maximumFractionDigits:2});
+document.getElementById("calc").addEventListener("click",()=>{
+  const r = PayrollCalc.compute(document.getElementById("gross").value);
+  const box = document.getElementById("result");
+  if(!r){box.hidden=true;alert("اكتب مرتبًا صحيحًا أكبر من صفر");return}
+  document.getElementById("siWage").textContent=fmt(r.siWage);
+  document.getElementById("siEmp").textContent=fmt(r.siEmployee);
+  document.getElementById("siEmpr").textContent=fmt(r.siEmployer);
+  document.getElementById("tax").textContent=fmt(r.taxMonthly);
+  document.getElementById("net").textContent=fmt(r.net);
+  box.hidden=false;
+});
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

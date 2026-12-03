@@ -1,0 +1,14 @@
+{
+  "name": "قيد هب · حاسبة المرتبات والتأمينات 2026",
+  "short_name": "حاسبة المرتبات",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#FAF7F0",
+  "theme_color": "#0E7A3D",
+  "icons": [
+    {"src": "icon-128.png", "sizes": "128x128", "type": "image/png"},
+    {"src": "icon-48.png", "sizes": "48x48", "type": "image/png"}
+  ]
+}
