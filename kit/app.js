@@ -941,7 +941,7 @@
     $("#demoExit").addEventListener("click", exitDemo);
     renderHome();
 
-    if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator && !(window.QaydHubApp && window.QaydHubApp.platform)) {
       navigator.serviceWorker.register("sw.js").catch(function () {});
     }
   }

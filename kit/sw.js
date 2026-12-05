@@ -1,4 +1,4 @@
-const CACHE = "qaydhub-kit-v3";
+const CACHE = "qaydhub-kit-v4";
 const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./tax-core.js", "./manifest.json", "./icon-128.png", "./icon-48.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
