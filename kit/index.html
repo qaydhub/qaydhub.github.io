@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حقيبة المحاسب | قيد هب — أدوات المكتب والضرائب والتأمينات</title>
+<meta name="description" content="حقيبة المحاسب من قيد هب: حاسبات ض.ق.م وضريبة الدخل والخصم والإضافة والتأمينات بحدود 2026، ملف لكل عميل، مواعيد الإقرارات، وفحص الفاتورة قبل الرفع. تعمل بدون إنترنت ومجانية.">
+<meta name="theme-color" content="#0E7A3D">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-128.png">
+<link rel="apple-touch-icon" href="icon-128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <img src="icon-48.png" alt="قيد هب">
+    <div class="brand-txt">
+      <b>حقيبة المحاسب</b>
+      <span>من قيد هب · تعمل بدون إنترنت</span>
+    </div>
+  </div>
+  <button class="chip" id="employeeChip" type="button" title="تبديل الموظف">
+    <span class="dot"></span><span id="employeeName">موظف 1</span>
+  </button>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="أقسام الحقيبة">
+  <button type="button" data-tab="home" class="on">الرئيسية</button>
+  <button type="button" data-tab="vat">ض.ق.م</button>
+  <button type="button" data-tab="income">ضريبة الدخل</button>
+  <button type="button" data-tab="wht">الخصم والإضافة</button>
+  <button type="button" data-tab="si">التأمينات</button>
+  <button type="button" data-tab="due">المواعيد</button>
+  <button type="button" data-tab="clients">العملاء</button>
+  <button type="button" data-tab="invoice">فحص فاتورة</button>
+  <button type="button" data-tab="settings">الإعدادات</button>
+</nav>
+
+<main id="main">
+
+  <!-- ============ الرئيسية ============ -->
+  <section class="tab on" id="tab-home">
+    <div class="demo-banner hidden" id="demoBanner">
+      <span>وضع العرض: كل البيانات وهمية للتجربة فقط</span>
+      <button type="button" id="demoExit">حذف العرض</button>
+    </div>
+
+    <div class="hero">
+      <div class="hero-txt">
+        <p class="hero-date" id="homeDate"></p>
+        <h1 id="homeGreeting">أهلاً</h1>
+        <p class="hero-sub">كل شغل المكتب في مكان واحد: ضرائب، تأمينات، مواعيد ومستندات.</p>
+        <button class="hero-btn" id="demoStart" type="button">جرّب بيانات تجريبية</button>
+      </div>
+      <div class="ring" aria-label="اكتمال المستندات">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="ring-bg"/><circle cx="50" cy="50" r="42" class="ring-arc" id="ringArc"/></svg>
+        <div class="ring-in"><b id="ringPct">0%</b><span>اكتمال المستندات</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num" id="statClients">0</span>
+        <span class="stat-lbl">عميل في ملفك</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statDue">0</span>
+        <span class="stat-lbl">استحقاق خلال 14 يوم</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statDocs">0</span>
+        <span class="stat-lbl">عميل بمستندات ناقصة</span>
+      </div>
+    </div>
+
+    <div class="card hidden" id="homeAlertsCard">
+      <div class="card-head"><h2>تنبيهات</h2><span class="tag">انتهاء مستندات ومتأخرات</span></div>
+      <div id="homeAlerts" class="list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>أقرب المواعيد</h2>
+        <button class="link" type="button" data-goto="due">كل المواعيد</button>
+      </div>
+      <div id="homeDue" class="list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>الأدوات</h2></div>
+      <div class="quick">
+        <button type="button" class="quick-btn" data-goto="vat"><b>ض.ق.م</b><span>حساب فوري وتسوية شهرية</span></button>
+        <button type="button" class="quick-btn" data-goto="income"><b>ضريبة الدخل</b><span>شرائح 2026 والنظام المبسط</span></button>
+        <button type="button" class="quick-btn" data-goto="wht"><b>الخصم والإضافة</b><span>1% و3% و5% ونموذج 41</span></button>
+        <button type="button" class="quick-btn" data-goto="si"><b>التأمينات</b><span>حدود 2026 وحصة الطرفين</span></button>
+        <button type="button" class="quick-btn" data-goto="invoice"><b>فحص فاتورة</b><span>قبل الرفع على المنظومة</span></button>
+        <button type="button" class="quick-btn" data-goto="clients"><b>ملفات العملاء</b><span>مستندات ومواعيد لكل عميل</span></button>
+      </div>
+    </div>
+
+    <p class="fine">كل الأرقام من مصادر رسمية، وآخر تحقق: <span id="verifiedOn"></span>. الحقيبة أداة حساب ومساعدة، وليست بديلاً عن الإقرار الرسمي أو رأي محاسب مراجع.</p>
+  </section>
+
+  <!-- ============ ض.ق.م ============ -->
+  <section class="tab" id="tab-vat">
+    <div class="card">
+      <div class="card-head"><h2>حساب سريع</h2><span class="tag">14% سعر عام</span></div>
+      <div class="grid2">
+        <label>المبلغ (جنيه)
+          <input id="vatAmount" type="text" inputmode="decimal" placeholder="مثال: 10000">
+        </label>
+        <label>السعر
+          <select id="vatRate">
+            <option value="0.14" selected>14% — السعر العام</option>
+            <option value="0.05">5% — آلات وأجهزة طبية للإنتاج</option>
+            <option value="0">0% — تصدير / معفى</option>
+            <option value="custom">سعر آخر</option>
+          </select>
+        </label>
+      </div>
+      <label id="vatCustomWrap" class="hidden">السعر المخصص (%)
+        <input id="vatCustom" type="text" inputmode="decimal" placeholder="مثال: 8">
+      </label>
+      <label class="check"><input id="vatInclusive" type="checkbox"> المبلغ شامل الضريبة</label>
+      <button class="btn" id="vatCalcBtn" type="button">احسب</button>
+      <div id="vatOut" class="out"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>تسوية الشهر</h2></div>
+      <div class="grid2">
+        <label>المبيعات الخاضعة (جنيه)
+          <input id="vsSales" type="text" inputmode="decimal" placeholder="0">
+        </label>
+        <label>المشتريات الخاضعة (جنيه)
+          <input id="vsPurchases" type="text" inputmode="decimal" placeholder="0">
+        </label>
+      </div>
+      <div class="grid2">
+        <label>سعر ضريبة المبيعات
+          <select id="vsSalesRate">
+            <option value="0.14" selected>14%</option>
+            <option value="0.05">5%</option>
+            <option value="0">0%</option>
+          </select>
+        </label>
+        <label>سعر ضريبة المشتريات
+          <select id="vsPurchasesRate">
+            <option value="0.14" selected>14%</option>
+            <option value="0.05">5%</option>
+            <option value="0">0%</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn" id="vsCalcBtn" type="button">احسب التسوية</button>
+      <div id="vsOut" class="out"></div>
+    </div>
+
+    <div class="card note-card">
+      <h3>لازم تعرفها</h3>
+      <ul>
+        <li>حد التسجيل الإلزامي <b>500,000 جنيه</b> مبيعات سنوية (خاضعة ومعفاة معًا)، والتسجيل خلال 30 يومًا من بلوغه — م16 من قانون 67/2016.</li>
+        <li>الإقرار الشهري يُقدم خلال الشهر التالي لانتهاء الفترة الضريبية. الخاضع للنظام المبسط (قانون 6/2025) يقدمه <b>ربع سنوي</b>.</li>
+        <li>من تعديلات قانون 149/2026: إيجار المباني والوحدات غير السكنية صار خاضعًا للسعر العام، والغاز الطبيعي انتقل لضريبة جدول 20 جنيهًا لكل ألف قدم مكعب، والرد أسرع (أربع فترات بدل ست).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ضريبة الدخل ============ -->
+  <section class="tab" id="tab-income">
+    <div class="card">
+      <div class="card-head"><h2>حاسبة ضريبة الدخل</h2><span class="tag">شرائح 2026</span></div>
+      <div class="grid2">
+        <label>نوع الدخل
+          <select id="incKind">
+            <option value="salary" selected>مرتبات وما في حكمها</option>
+            <option value="business">نشاط تجاري أو صناعي</option>
+            <option value="profession">نشاط مهني / مهنة حرة</option>
+          </select>
+        </label>
+        <label>المبلغ
+          <input id="incAmount" type="text" inputmode="decimal" placeholder="مثال: 10000">
+        </label>
+      </div>
+      <label class="check"><input id="incMonthly" type="checkbox" checked> المبلغ شهري (يُحوَّل سنويًا ×12)</label>
+      <div class="grid2">
+        <label id="incSIWrap">التأمينات المخصومة شهريًا (جنيه)
+          <input id="incSI" type="text" inputmode="decimal" placeholder="مثال: 1100">
+        </label>
+        <label>إعفاءات أو خصومات أخرى سنويًا
+          <input id="incOther" type="text" inputmode="decimal" placeholder="0">
+        </label>
+      </div>
+      <button class="btn" id="incCalcBtn" type="button">احسب الضريبة</button>
+      <div id="incOut" class="out"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>النظام المبسط — قانون 6/2025</h2></div>
+      <p class="hint">للمشروعات التي لا يجاوز حجم أعمالها السنوي 20 مليون جنيه: ضريبة كنسبة من حجم الأعمال بدل شرائح الأرباح، وإقرار ض.ق.م ربع سنوي، وإعفاء من الخصم والدفعات المقدمة.</p>
+      <label>حجم الأعمال السنوي (جنيه)
+        <input id="simpTurnover" type="text" inputmode="decimal" placeholder="مثال: 1500000">
+      </label>
+      <button class="btn" id="simpBtn" type="button">احسب</button>
+      <div id="simpOut" class="out"></div>
+    </div>
+
+    <div class="card note-card">
+      <h3>قاعدة لازم تنتبه لها</h3>
+      <p>الشرائح في قانون 91/2005 (بعد تعديل 7/2024) جدول من ستة أعمدة: العمود يتحدد بالوعاء كله، وكل عمود أعلى <b>تُسقط منه الشريحة الأدنى عن الدخل كله</b> لا عن الزائد فقط. الإعفاء الشخصي 20,000 جنيه للمرتبات فقط، أما النشاط التجاري والمهني فيبدأ من الشريحة الصفرية في العمود الأول.</p>
+    </div>
+  </section>
+
+  <!-- ============ الخصم والإضافة ============ -->
+  <section class="tab" id="tab-wht">
+    <div class="card">
+      <div class="card-head"><h2>الخصم تحت حساب الضريبة</h2><span class="tag">نموذج 41</span></div>
+      <div class="grid2">
+        <label>نوع التعامل
+          <select id="whtType">
+            <option value="supplies" selected>توريدات ومقاولات — 1%</option>
+            <option value="purchases">مشتريات — 1%</option>
+            <option value="services">خدمات — 3%</option>
+            <option value="commission">وكالة بالعمولة وسمسرة — 5%</option>
+            <option value="profession">أتعاب مهن حرة واستشارات — 5%</option>
+          </select>
+        </label>
+        <label>المبلغ قبل الضريبة (جنيه)
+          <input id="whtAmount" type="text" inputmode="decimal" placeholder="مثال: 50000">
+        </label>
+      </div>
+      <label class="check"><input id="whtSimplified" type="checkbox"> المورد خاضع للنظام المبسط (قانون 6/2025)</label>
+      <button class="btn" id="whtBtn" type="button">احسب الخصم</button>
+      <div id="whtOut" class="out"></div>
+    </div>
+
+    <div class="card note-card">
+      <h3>المواعيد</h3>
+      <ul>
+        <li>الإقرار ربع سنوي على <b>نموذج 41</b>، ويُقدم مع سداد المبالغ المخصومة خلال الشهر التالي لانتهاء الربع (أبريل، يوليو، أكتوبر، يناير).</li>
+        <li>لا خصم من مبلغ 300 جنيه أو أقل (م59)، وأتعاب المهن الحرة حدها 100 جنيه (م70).</li>
+        <li>المبلغ المخصوم دفعة مقدمة من ضريبة المورد، تُخصم في إقراره السنوي — لذلك اطلب إشعار الخصم واحفظه.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ التأمينات ============ -->
+  <section class="tab" id="tab-si">
+    <div class="card">
+      <div class="card-head"><h2>حاسبة التأمينات</h2><span class="tag" id="siTag">2026</span></div>
+      <div class="grid2">
+        <label>الأجر الشهري (جنيه)
+          <input id="siWage" type="text" inputmode="decimal" placeholder="مثال: 10000">
+        </label>
+        <label>الحدود المعمول بها
+          <select id="siYear">
+            <option value="2026" selected>2026 — 2,700 إلى 16,700</option>
+            <option value="2027">2027 — 3,200 إلى 19,300</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn" id="siBtn" type="button">احسب</button>
+      <div id="siOut" class="out"></div>
+    </div>
+
+    <div class="card note-card">
+      <h3>الالتزامات الشهرية</h3>
+      <ul>
+        <li>الاشتراكات عن الشهر تُسدد في أول الشهر التالي، ويُعفى من المبلغ الإضافي من يسدد خلال 15 يومًا من تاريخ الوجوب — م121 من قانون 148/2019.</li>
+        <li>نموذج 1 خلال أسبوعين من التحاق أي عامل، ونموذج 6 خلال أسبوع من انتهاء الخدمة، وبيان يناير (نموذج 2) في يناير من كل عام.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ المواعيد ============ -->
+  <section class="tab" id="tab-due">
+    <div class="card">
+      <div class="card-head"><h2>مواعيد الالتزامات</h2></div>
+      <div class="grid2">
+        <label>العميل
+          <select id="dueClient"><option value="">كل العملاء</option></select>
+        </label>
+        <label>الفترة
+          <select id="dueWindow">
+            <option value="30">30 يومًا</option>
+            <option value="60" selected>60 يومًا</option>
+            <option value="90">90 يومًا</option>
+            <option value="180">6 أشهر</option>
+          </select>
+        </label>
+      </div>
+      <div id="dueList" class="list"></div>
+    </div>
+
+    <div class="card note-card">
+      <h3>مرجع سريع</h3>
+      <ul>
+        <li><b>ض.ق.م:</b> شهري خلال الشهر التالي (ربع سنوي للنظام المبسط).</li>
+        <li><b>ضريبة المرتبات:</b> توريد خلال أول 15 يومًا من الشهر التالي — م14 من قانون 91/2005.</li>
+        <li><b>التأمينات:</b> أول الشهر التالي، ومهلة 15 يومًا قبل المبلغ الإضافي.</li>
+        <li><b>الخصم والإضافة:</b> نموذج 41 ربع سنوي خلال الشهر التالي.</li>
+        <li><b>الدفعات المقدمة:</b> 30 يونيو و30 سبتمبر و31 ديسمبر.</li>
+        <li><b>الإقرار السنوي:</b> قبل أول أبريل للأشخاص الطبيعيين، وقبل أول مايو للأشخاص الاعتبارية.</li>
+      </ul>
+      <p class="hint">المواعيد قد تتأخر بالعطلات أو بقرارات مد رسمية. راجع تعليمات المصلحة قبل التقديم.</p>
+    </div>
+  </section>
+
+  <!-- ============ العملاء ============ -->
+  <section class="tab" id="tab-clients">
+    <div class="card">
+      <div class="card-head">
+        <h2>ملفات العملاء</h2>
+        <button class="btn small" id="addClientBtn" type="button">+ عميل جديد</button>
+      </div>
+      <div id="clientsList" class="list"></div>
+    </div>
+    <div id="clientDetail" class="card hidden"></div>
+  </section>
+
+  <!-- ============ فحص الفاتورة ============ -->
+  <section class="tab" id="tab-invoice">
+    <div class="card">
+      <div class="card-head"><h2>فحص الفاتورة قبل الرفع</h2><span class="tag">بيانات م188/2023</span></div>
+      <div class="grid2">
+        <label>اسم البائع
+          <input id="invSeller" type="text" placeholder="اسم الشركة أو الممول">
+        </label>
+        <label>الرقم الضريبي للبائع
+          <input id="invSellerTrn" type="text" inputmode="numeric" placeholder="9 أرقام">
+        </label>
+        <label>اسم المشتري
+          <input id="invBuyer" type="text" placeholder="اسم المشتري">
+        </label>
+        <label>الرقم الضريبي للمشتري
+          <input id="invBuyerTrn" type="text" inputmode="numeric" placeholder="9 أرقام">
+        </label>
+        <label>رقم الفاتورة
+          <input id="invNumber" type="text" placeholder="مسلسل">
+        </label>
+        <label>التاريخ
+          <input id="invDate" type="date">
+        </label>
+        <label>العملة
+          <select id="invCurrency">
+            <option value="EGP" selected>جنيه مصري</option>
+            <option value="USD">دولار</option>
+            <option value="EUR">يورو</option>
+            <option value="SAR">ريال سعودي</option>
+          </select>
+        </label>
+        <label>سعر الصرف (لو العملة أجنبية)
+          <input id="invFx" type="text" inputmode="decimal" placeholder="مثال: 48.50">
+        </label>
+      </div>
+      <label class="check"><input id="invB2B" type="checkbox" checked> فاتورة بين شركتين (B2B) — يلزم رقم ضريبي للمشتري</label>
+
+      <h3 class="sub">بنود الفاتورة</h3>
+      <div class="lines" id="invLines"></div>
+      <button class="btn ghost small" id="invAddLine" type="button">+ بند</button>
+
+      <h3 class="sub">الإجماليات كما كُتبت في الفاتورة</h3>
+      <div class="grid3">
+        <label>الصافي
+          <input id="invSubtotal" type="text" inputmode="decimal" placeholder="0">
+        </label>
+        <label>الضريبة
+          <input id="invVat" type="text" inputmode="decimal" placeholder="0">
+        </label>
+        <label>الإجمالي
+          <input id="invTotal" type="text" inputmode="decimal" placeholder="0">
+        </label>
+      </div>
+      <button class="btn" id="invCheckBtn" type="button">افحص الفاتورة</button>
+      <div id="invOut" class="out"></div>
+    </div>
+  </section>
+
+  <!-- ============ الإعدادات ============ -->
+  <section class="tab" id="tab-settings">
+    <div class="card">
+      <div class="card-head"><h2>الموظفون</h2><span class="tag">أكثر من موظف على نفس الجهاز</span></div>
+      <p class="hint">لكل موظف ملف عملاء ومستندات منفصل على هذا الجهاز. البيانات محفوظة محليًا فقط، ولا تُرسل لأي خادم.</p>
+      <div id="empList" class="list"></div>
+      <div class="grid2">
+        <label>اسم الموظف الجديد
+          <input id="empAddName" type="text" placeholder="مثال: محمد">
+        </label>
+        <div class="align-end">
+          <button class="btn" id="empAddBtn" type="button">أضف موظفًا</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>نسخة احتياطية</h2></div>
+      <p class="hint">صدّر ملف JSON بكل بيانات الموظفين والعملاء، واحتفظ به خارج الجهاز.</p>
+      <div class="row-btns">
+        <button class="btn ghost" id="exportBtn" type="button">تصدير نسخة</button>
+        <label class="btn ghost file-btn">استيراد نسخة<input id="importFile" type="file" accept="application/json"></label>
+      </div>
+      <p class="hint" id="importMsg"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>الأرقام والمصادر</h2></div>
+      <div id="sourcesList" class="sources"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>عن الحقيبة</h2></div>
+      <p class="hint">حقيبة المحاسب من <b>قيد هب</b> — مجانية بالكامل، تعمل بدون إنترنت، ولا تجمع أي بيانات. الأرقام تُراجع دوريًا من مصادر مصلحة الضرائب والهيئة القومية للتأمين الاجتماعي. آخر تحقق: <span id="verifiedOn2"></span>.</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<footer class="foot">قيد هب · حقيبة المحاسب · تعمل بدون إنترنت</footer>
+
+<!-- نافذة اختيار الموظف -->
+<dialog id="empDialog">
+  <h3>الموظف الحالي</h3>
+  <div id="empDialogList" class="list"></div>
+  <button class="btn ghost" id="empDialogClose" type="button">إغلاق</button>
+</dialog>
+
+<!-- نافذة العميل -->
+<dialog id="clientDialog">
+  <h3 id="clientDialogTitle">عميل جديد</h3>
+  <form id="clientForm" method="dialog">
+    <input type="hidden" id="cfId">
+    <label>اسم العميل
+      <input id="cfName" type="text" required placeholder="اسم الشركة أو الشخص">
+    </label>
+    <div class="grid2">
+      <label>الرقم الضريبي
+        <input id="cfTrn" type="text" inputmode="numeric" placeholder="9 أرقام">
+      </label>
+      <label>النشاط
+        <input id="cfActivity" type="text" placeholder="تجارة / مقاولات / مهنة">
+      </label>
+    </div>
+    <div class="grid2">
+      <label>الشكل القانوني
+        <select id="cfEntity">
+          <option value="individual" selected>شخص طبيعي</option>
+          <option value="company">شخص اعتباري</option>
+        </select>
+      </label>
+      <label>النظام الضريبي
+        <select id="cfSystem">
+          <option value="general" selected>النظام العام</option>
+          <option value="simplified">النظام المبسط (قانون 6/2025)</option>
+          <option value="none">غير مسجل</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid2">
+      <label>عدد العاملين
+        <input id="cfEmployees" type="text" inputmode="numeric" placeholder="0">
+      </label>
+      <label class="check top-gap"><input id="cfWithholding" type="checkbox"> جهة ملزمة بالخصم والإضافة</label>
+    </div>
+    <label>تتبع المتأخرات من تاريخ (اختياري)
+      <input id="cfTrack" type="date">
+    </label>
+    <label>ملاحظات
+      <textarea id="cfNotes" rows="2" placeholder="أي تفاصيل تهمك"></textarea>
+    </label>
+    <div class="row-btns">
+      <button class="btn" id="cfSave" type="submit" value="save">حفظ</button>
+      <button class="btn ghost" type="button" id="cfCancel">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="tax-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
